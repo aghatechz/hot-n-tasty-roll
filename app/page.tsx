@@ -19,7 +19,7 @@ export default function Home() {
   const [cart, setCart] = useState<CartItem[]>([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState<Item | null>(null)
-  const [selectedLocation, setSelectedLocation] = useState('Akhtar Colony')
+  const [selectedLocation, setSelectedLocation] = useState('DHA Phase 1, Karachi')
   const [orderType, setOrderType] = useState<'delivery' | 'pickup'>('delivery')
   const [isLocationOpen, setIsLocationOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)

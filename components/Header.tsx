@@ -26,27 +26,28 @@ export default function Header({
   onOpenSearch
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const displayLocation = selectedLocation || location || 'Akhtar Colony'
+  const displayLocation = selectedLocation || location || 'DHA Phase 1, Karachi'
 
   return (
     <header className="relative z-40 bg-[#fffdfb] border-b border-gray-200/60 shadow-xs font-sans">
       <div className="max-w-[1600px] mx-auto px-2.5 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between relative">
-        
-        {/* Left Side: Delivery / Pick-Up Location Pill Button (Compact on Mobile) */}
+
+        {/* Left Side: Delivery / Pick-Up Location Pill & Phone Order Desk (Identical Compact Containers) */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Location Pill Button */}
           <button
             onClick={onOpenLocation}
-            className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-gray-300 bg-white hover:border-[#b89d75] hover:bg-[#FAF6F0] transition-all shadow-xs group cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-full border border-gray-300 bg-white hover:border-[#b89d75] hover:bg-[#FAF6F0] transition-all shadow-xs group cursor-pointer h-9 sm:h-10"
           >
-            <div className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FAF6F0] group-hover:bg-[#b89d75] group-hover:text-white text-[#b89d75] flex items-center justify-center transition-colors shrink-0">
-              <MapPin size={13} />
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FAF6F0] group-hover:bg-[#b89d75] group-hover:text-white text-[#b89d75] flex items-center justify-center transition-colors shrink-0">
+              <MapPin size={12} />
             </div>
 
             <div className="text-left leading-tight">
-              <span className="hidden md:block text-[9px] font-extrabold uppercase tracking-widest text-gray-400">
+              <span className="hidden md:block text-[8.5px] font-extrabold uppercase tracking-widest text-gray-400">
                 {orderType === 'delivery' ? 'DELIVERY' : 'PICK-UP'}
               </span>
-              <span className="block text-[11px] sm:text-sm font-bold text-gray-900 truncate max-w-[70px] min-[380px]:max-w-[95px] sm:max-w-[160px]">
+              <span className="block text-[11px] sm:text-xs font-bold text-gray-900 truncate max-w-[80px] min-[380px]:max-w-[120px] sm:max-w-[170px]">
                 {displayLocation}
               </span>
             </div>
@@ -54,17 +55,27 @@ export default function Header({
             <ChevronRight size={12} className="text-gray-400 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          {/* Phone Order Button */}
+          {/* Phone Order Desk Button - IDENTICAL COMPACT SIZE */}
           <a
             href="tel:+923390728426"
-            className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full border border-gray-200 bg-white hover:border-[#b89d75] text-gray-700 text-xs font-bold transition shadow-xs"
+            className="hidden lg:flex items-center gap-2 px-2.5 sm:px-3.5 py-1 rounded-full border border-gray-300 bg-white hover:border-[#b89d75] hover:bg-[#FAF6F0] text-gray-900 transition-all shadow-xs cursor-pointer h-9 sm:h-10 group"
           >
-            <Phone size={14} className="text-[#b89d75]" />
-            <span>+92 (339) 072-8426</span>
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FAF6F0] group-hover:bg-[#b89d75] group-hover:text-white text-[#b89d75] flex items-center justify-center transition-colors shrink-0">
+              <Phone size={12} />
+            </div>
+
+            <div className="text-left leading-tight">
+              <span className="block text-[8.5px] font-extrabold uppercase tracking-widest text-gray-400">
+                ORDER DESK
+              </span>
+              <span className="block text-[11px] sm:text-xs font-bold text-gray-900 tracking-tight">
+                +92 (339) 072-8426
+              </span>
+            </div>
           </a>
         </div>
 
-        {/* Center: Circular Brand Badge Hanging Over Banner */}
+        {/* Center: Circular Brand Badge (Original Style) */}
         <div className="absolute left-1/2 -translate-x-1/2 top-1.5 sm:top-2 z-50">
           <div className="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white border-2 border-[#b89d75] shadow-xl flex items-center justify-center p-1 sm:p-1.5 hover:scale-105 transition-transform cursor-pointer group">
             <span className="font-serif italic font-extrabold text-base sm:text-2xl text-gray-900 tracking-tight group-hover:text-[#b89d75] transition-colors">
@@ -141,8 +152,8 @@ export default function Header({
                 className="p-3 rounded-2xl bg-[#FAF6F0] border border-[#b89d75]/30 flex items-center justify-between cursor-pointer hover:border-[#b89d75] transition"
               >
                 <div>
-                  <h4 className="font-bold text-sm text-gray-900">Zaffron Restaurant Akhtar Colony</h4>
-                  <p className="text-xs text-gray-500">Akhtar Colony, DHA Phase 1, Karachi</p>
+                  <h4 className="font-bold text-sm text-gray-900">Zaffron Restaurant Karachi</h4>
+                  <p className="text-xs text-gray-500">DHA Phase 1 & Clifton, Karachi</p>
                 </div>
                 <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
                   Open

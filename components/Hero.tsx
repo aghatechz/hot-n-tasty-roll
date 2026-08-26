@@ -98,11 +98,10 @@ export default function Hero() {
             <button
               key={s.id}
               onClick={() => setCurrentSlide(idx)}
-              className={`transition-all duration-300 ${
-                currentSlide === idx
+              className={`transition-all duration-300 ${currentSlide === idx
                   ? 'w-6 sm:w-8 h-2 sm:h-2.5 rounded-full bg-white shadow'
                   : 'w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white/50 hover:bg-white/80'
-              }`}
+                }`}
             />
           ))}
         </div>
