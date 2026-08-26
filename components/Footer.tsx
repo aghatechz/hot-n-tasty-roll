@@ -13,15 +13,10 @@ export default function Footer() {
         {/* Col 1: Brand Info */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <img
-              src="https://assets.indolj.io/upload/1749891712-Pathan.jpg"
-              alt="Pathan Logo"
-              className="w-14 h-14 object-contain rounded-full border border-gray-800 p-1.5 bg-white shadow-md"
-            />
-            <strong className="text-white text-2xl font-serif tracking-wide">Pathan</strong>
+            <strong className="text-white text-3xl font-serif italic tracking-wide">Zaffron</strong>
           </div>
           <p className="text-xs leading-relaxed text-gray-400">
-            Authentic Desi cuisine crafted with Pashtun heritage, rich spices, and honest Pakistani flavours. Serving Karachi with pride.
+            Authentic Desi cuisine crafted with rich spices, succulent grills, and honest Pakistani flavours. Serving Karachi with pride.
           </p>
         </div>
 
@@ -77,16 +72,16 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Huge Modern Typographic PATHAN Watermark */}
+      {/* Huge Modern Typographic ZAFFRON Watermark */}
       <div className="py-8 text-center select-none overflow-hidden">
-        <h2 className="font-serif text-7xl sm:text-9xl lg:text-[140px] font-black uppercase tracking-widest text-[#b89d75]/15 leading-none transition-opacity hover:text-[#b89d75]/25">
-          PATHAN
+        <h2 className="font-serif italic text-6xl sm:text-8xl lg:text-[130px] font-normal uppercase tracking-widest text-[#b89d75]/15 leading-none transition-opacity hover:text-[#b89d75]/25">
+          ZAFFRON
         </h2>
       </div>
 
       {/* Footer Bottom Bar with "Designed & Developed by Agha" Pill */}
       <div className="max-w-7xl mx-auto px-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
-        <p>© 2026 Pathan Restaurant. All rights reserved.</p>
+        <p>© 2026 Zaffron Restaurant. All rights reserved.</p>
 
         {/* Developer Credit Pill Button */}
         <button

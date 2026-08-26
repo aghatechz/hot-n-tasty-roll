@@ -1,24 +1,5 @@
 import { Item, Branch } from '@/types'
 
-export const locationsList = [
-  'Akhtar Colony',
-  'Akramabad',
-  'DHA Phase 6',
-  'Clifton',
-  'Gulshan-e-Iqbal',
-  'PECHS Block 2',
-  'North Nazimabad',
-  'Bahria Town Karachi'
-]
-
-export const branches: Branch[] = [
-  { id: '1', name: 'Akhtar Colony', address: 'Main Commercial Area, Akhtar Colony, Karachi', isOpen: true },
-  { id: '2', name: 'Akramabad', address: 'Main Road, Akramabad, Karachi', isOpen: true },
-  { id: '3', name: 'DHA Phase 6', address: 'Khayaban-e-Seher, DHA Phase 6, Karachi', isOpen: true },
-  { id: '4', name: 'Clifton', address: 'Block 4, Clifton, Karachi', isOpen: true },
-  { id: '5', name: 'Gulshan-e-Iqbal', address: 'Block 13-D, Gulshan-e-Iqbal, Karachi', isOpen: true }
-]
-
 export const categories = [
   'Starters',
   'Chef Special',
@@ -33,270 +14,274 @@ export const categories = [
   'Drinks'
 ]
 
+export const locationsList = [
+  'Akhtar Colony, Karachi',
+  'DHA Phase 1, Karachi',
+  'DHA Phase 5, Karachi',
+  'DHA Phase 6, Karachi',
+  'Clifton Block 4, Karachi',
+  'Gulshan-e-Iqbal, Karachi',
+  'PECHS Block 6, Karachi'
+]
+
 export const items: Item[] = [
-  // Starters
+  // STARTERS
   {
     id: 's1',
     name: 'Desi Chicken Yakhni Soup',
+    description: 'Rich organic chicken broth infused with black pepper, crushed ginger, and herbs.',
     price: 350,
     priceFormatted: 'Rs. 350',
     category: 'Starters',
-    description: 'Rich organic chicken broth infused with black pepper, crushed ginger, and herbs.',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80',
     isPopular: true
   },
   {
     id: 's2',
     name: 'Peshawari Chana Chaat',
+    description: 'Tangy chickpea chaat tossed with fresh onions, mint chutney, and pomegranate seeds.',
     price: 299,
     priceFormatted: 'Rs. 299',
     category: 'Starters',
-    description: 'Tangy chickpea chaat tossed with fresh onions, mint chutney, and pomegranate seeds.',
-    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'
   },
 
-  // Chef Special
+  // CHEF SPECIAL
   {
     id: 'cs1',
-    name: 'Special Pathan Mutton Ribs',
-    price: 2499,
-    priceFormatted: 'Rs. 2,499',
+    name: 'Special Zaffron Mutton Ribs',
+    description: 'Succulent mutton ribs slow-roasted over embers and finished with signature Zaffron spices.',
+    price: 2850,
+    priceFormatted: 'Rs. 2,850',
     category: 'Chef Special',
-    description: 'Slow-roasted succulent mutton ribs glazed with aromatic heritage spices.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
     isPopular: true
   },
   {
     id: 'cs2',
-    name: 'Royal Mutton Shinwari Karahi',
-    price: 2199,
-    priceFormatted: 'Rs. 2,199',
+    name: 'Mutton Shinwari Karahi',
+    description: 'Prepared strictly in organic mutton fat with fresh tomatoes, green chilies, and black pepper.',
+    price: 2450,
+    priceFormatted: 'Rs. 2,450',
     category: 'Chef Special',
-    description: 'Authentic Pashtun style fresh mutton cooked in its own fat with coarse black pepper and rock salt.',
-    image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
-    isPopular: true
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
+    isPopular: true,
+    isSpicy: true
   },
 
-  // Rice
+  // RICE
   {
     id: 'r1',
     name: 'Special Chicken Biryani',
-    price: 499,
-    priceFormatted: 'Rs. 499',
+    description: 'Fragrant basmati rice layered with spiced chicken, zafran, and aromatic spices.',
+    price: 490,
+    priceFormatted: 'Rs. 490',
     category: 'Rice',
-    description: 'Fragrant basmati rice layered with tender spiced chicken, saffron, potatoes, and caramelised onions.',
-    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=600&q=80',
     isPopular: true
   },
   {
     id: 'r2',
     name: 'Peshawari Kabuli Pulao',
-    price: 899,
-    priceFormatted: 'Rs. 899',
+    description: 'Traditional Pashtun pulao topped with sweet caramelized carrots and raisins.',
+    price: 890,
+    priceFormatted: 'Rs. 890',
     category: 'Rice',
-    description: 'Aromatic long-grain rice cooked in savory mutton stock topped with sweet carrots and fried raisins.',
-    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=80',
-    isPopular: true
+    image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80'
   },
 
-  // Barbecue
+  // BARBECUE
   {
-    id: 'b1',
+    id: 'bbq1',
     name: 'Peshawari Chapli Kebab',
-    price: 699,
-    priceFormatted: 'Rs. 699',
+    description: 'Authentic fried beef mince kebab seasoned with pomegranate seeds and crushed spices.',
+    price: 650,
+    priceFormatted: 'Rs. 650',
     category: 'Barbecue',
-    description: 'Traditional Pashtun minced meat patty seasoned with crushed pomegranate seeds, coriander, and fresh herbs.',
-    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=600&q=80',
     isPopular: true,
     isSpicy: true
+  },
+  {
+    id: 'bbq2',
+    name: 'Chicken Seekh Kebab (4 Pcs)',
+    description: 'Minced chicken kebabs seasoned with green chilies, coriander, and coal-smoke flavor.',
+    price: 780,
+    priceFormatted: 'Rs. 780',
+    category: 'Barbecue',
+    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'bbq3',
+    name: 'Beef Seekh Kebab (4 Pcs)',
+    description: 'Juicy beef seekh kebabs grilled over charcoal skewers.',
+    price: 890,
+    priceFormatted: 'Rs. 890',
+    category: 'Barbecue',
+    image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80'
+  },
+
+  // BARBECUE SPECIALITY
+  {
+    id: 'bbqs1',
+    name: 'Chicken Malai Boti (12 Pcs)',
+    description: 'Melt-in-your-mouth boneless chicken marinated in cream, white pepper, and green cardamom.',
+    price: 1150,
+    priceFormatted: 'Rs. 1,150',
+    category: 'Barbecue Speciality',
+    image: 'https://images.unsplash.com/photo-1610057099443-f63a1586a117?auto=format&fit=crop&w=600&q=80',
+    isPopular: true
+  },
+  {
+    id: 'bbqs2',
+    name: 'Reshmi Kebab Special',
+    description: 'Silky smooth chicken minced kebabs roasted over slow burning coals.',
+    price: 920,
+    priceFormatted: 'Rs. 920',
+    category: 'Barbecue Speciality',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+  },
+
+  // KARAHI & HANDI
+  {
+    id: 'kh1',
+    name: 'Special Chicken Karahi (Full)',
+    description: 'Fresh chicken cooked in heavy iron wok with fresh tomatoes, ginger, and green chilies.',
+    price: 1450,
+    priceFormatted: 'Rs. 1,450',
+    category: 'Karahi & Handi',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
+    isPopular: true
+  },
+  {
+    id: 'kh2',
+    name: 'Zaffron White Handi',
+    description: 'Boneless chicken cooked in rich cashew and cream gravy with subtle spices.',
+    price: 1350,
+    priceFormatted: 'Rs. 1,350',
+    category: 'Karahi & Handi',
+    image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'kh3',
+    name: 'Chicken Makhni Handi',
+    description: 'Creamy butter chicken handi garnished with ginger julienne and fresh cilantro.',
+    price: 1390,
+    priceFormatted: 'Rs. 1,390',
+    category: 'Karahi & Handi',
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80'
+  },
+
+  // BREADS
+  {
+    id: 'b1',
+    name: 'Special Roghani Naan',
+    description: 'Soft tandoori naan brushed with pure butter, sesame seeds, and saffron glaze.',
+    price: 90,
+    priceFormatted: 'Rs. 90',
+    category: 'Breads',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
   },
   {
     id: 'b2',
-    name: 'Chicken Seekh Kebab',
-    price: 749,
-    priceFormatted: 'Rs. 749',
-    category: 'Barbecue',
-    description: 'Flame-grilled skewered minced chicken blended with green herbs, garlic, and freshly ground spices.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    id: 'b3',
-    name: 'Beef Seekh Kebab',
-    price: 799,
-    priceFormatted: 'Rs. 799',
-    category: 'Barbecue',
-    description: 'Juicy charcoal-grilled beef skewers spiced with red chilli flakes, cumin, and papaya marinade.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
-  },
-
-  // Barbecue Speciality
-  {
-    id: 'bs1',
-    name: 'Chicken Malai Boti',
-    price: 899,
-    priceFormatted: 'Rs. 899',
-    category: 'Barbecue Speciality',
-    description: 'Melt-in-your-mouth boneless chicken marinated in cream, cheese, cardamom, and green chillies grilled over coals.',
-    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
-    isPopular: true
-  },
-  {
-    id: 'bs2',
-    name: 'Reshmi Chicken Kebab',
-    price: 849,
-    priceFormatted: 'Rs. 849',
-    category: 'Barbecue Speciality',
-    description: 'Silky smooth chicken mince kebabs marinated in cashew paste and butter, grilled to perfection.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
-  },
-
-  // Karahi & Handi
-  {
-    id: 'k1',
-    name: 'Special Chicken Karahi',
-    price: 1299,
-    priceFormatted: 'Rs. 1,299',
-    category: 'Karahi & Handi',
-    description: 'Tender chicken cooked in fresh tomatoes, green chillies, ginger, and authentic Pathan spices in a traditional iron karahi.',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
-    isPopular: true,
-    isSpicy: true
-  },
-  {
-    id: 'k3',
-    name: 'Chicken White Handi',
-    price: 1399,
-    priceFormatted: 'Rs. 1,399',
-    category: 'Karahi & Handi',
-    description: 'Boneless chicken cubes cooked in a rich, creamy cashew and yoghurt gravy infused with white pepper and coriander.',
-    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
-    isPopular: true
-  },
-  {
-    id: 'k4',
-    name: 'Mutton Makhni Handi',
-    price: 2199,
-    priceFormatted: 'Rs. 2,199',
-    category: 'Karahi & Handi',
-    description: 'Boneless mutton cooked slowly in pure Desi butter, cream, and aromatic ground spices in a clay handi.',
-    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80'
-  },
-
-  // Breads
-  {
-    id: 'n1',
-    name: 'Special Roghani Naan',
-    price: 120,
-    priceFormatted: 'Rs. 120',
-    category: 'Breads',
-    description: 'Fluffy tandoori flatbread brushed with milk, sesame seeds, and melted butter.',
-    image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    id: 'n2',
     name: 'Garlic Butter Naan',
-    price: 150,
-    priceFormatted: 'Rs. 150',
+    description: 'Tandoori naan topped with roasted garlic and fresh coriander.',
+    price: 110,
+    priceFormatted: 'Rs. 110',
     category: 'Breads',
-    description: 'Fresh tandoori naan infused with minced garlic and brushed with clarified butter.',
-    image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80'
   },
 
-  // Dessert
-  {
-    id: 'ds1',
-    name: 'Zafrani Shahi Kheer',
-    price: 350,
-    priceFormatted: 'Rs. 350',
-    category: 'Dessert',
-    description: 'Slow cooked rice pudding infused with saffron, cardamom, and chopped almonds in a clay bowl.',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
-    isPopular: true
-  },
-  {
-    id: 'ds2',
-    name: 'Hot Gulab Jamun (2 Pcs)',
-    price: 250,
-    priceFormatted: 'Rs. 250',
-    category: 'Dessert',
-    description: 'Golden fried milk-solid dumplings soaked in rose and cardamom scented sugar syrup.',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80'
-  },
-
-  // Tea
+  // DESSERT
   {
     id: 'd1',
+    name: 'Zafrani Shahi Kheer',
+    description: 'Traditional slow-cooked rice pudding infused with saffron, cardamom, and silver leaf.',
+    price: 320,
+    priceFormatted: 'Rs. 320',
+    category: 'Dessert',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
+    isPopular: true
+  },
+  {
+    id: 'd2',
+    name: 'Gulab Jamun (2 Pcs)',
+    description: 'Hot milk-solid dumplings soaked in rose water sugar syrup.',
+    price: 220,
+    priceFormatted: 'Rs. 220',
+    category: 'Dessert',
+    image: 'https://images.unsplash.com/photo-1605197586548-0de1b9e0757a?auto=format&fit=crop&w=600&q=80'
+  },
+
+  // TEA
+  {
+    id: 't1',
     name: 'Peshawari Doodh Patti Chai',
-    price: 180,
-    priceFormatted: 'Rs. 180',
+    description: 'Strong cardamom milk tea brewed over slow flame.',
+    price: 150,
+    priceFormatted: 'Rs. 150',
     category: 'Tea',
-    description: 'Slow-simmered strong black tea brewed entirely in fresh whole milk with green cardamom.',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
     isPopular: true
   },
   {
     id: 't2',
-    name: 'Peshawari Green Tea / Kahwa',
+    name: 'Green Tea / Kahwa',
+    description: 'Traditional Pashtun green tea infused with cardamom and saffron.',
     price: 120,
     priceFormatted: 'Rs. 120',
     category: 'Tea',
-    description: 'Traditional Pashtun green tea brewed with cardamom, mint leaves, and saffron.',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80'
   },
 
-  // Mocktails
+  // MOCKTAILS
   {
     id: 'm1',
     name: 'Mint Lemonade Fizz',
-    price: 280,
-    priceFormatted: 'Rs. 280',
+    description: 'Fresh mint leaves blended with lemon juice, black salt, and sparkling soda.',
+    price: 380,
+    priceFormatted: 'Rs. 380',
     category: 'Mocktails',
-    description: 'Refreshing blended fresh mint leaves, lemon juice, black salt, and sparkling soda.',
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    id: 'm2',
-    name: 'Peach Passion Mocktail',
-    price: 320,
-    priceFormatted: 'Rs. 320',
-    category: 'Mocktails',
-    description: 'Sweet peach puree crushed with crushed ice, lime, and sprite.',
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
   },
 
-  // Drinks
+  // DRINKS
   {
-    id: 'd2',
+    id: 'dr1',
     name: 'Sweet Saffron Lassi',
-    price: 220,
-    priceFormatted: 'Rs. 220',
+    description: 'Traditional chilled yogurt drink blended with saffron and crushed pistachios.',
+    price: 280,
+    priceFormatted: 'Rs. 280',
     category: 'Drinks',
-    description: 'Traditional thick churned yoghurt drink sweetened with saffron and topped with fresh cream.',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80'
   },
   {
-    id: 'd3',
+    id: 'dr2',
     name: 'Cold Drink (Can 345ml)',
+    description: 'Chilled Pakola, Pepsi, 7up, or Marinda.',
     price: 120,
     priceFormatted: 'Rs. 120',
     category: 'Drinks',
-    description: 'Chilled Pakola, Pepsi, 7up, or Marinda.',
-    image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80'
   }
 ]
 
-export const sectionItems: Record<string, Item[]> = {
-  All: items,
-  Starters: items.filter((i) => i.category === 'Starters'),
-  'Chef Special': items.filter((i) => i.category === 'Chef Special'),
-  Rice: items.filter((i) => i.category === 'Rice'),
-  Barbecue: items.filter((i) => i.category === 'Barbecue'),
-  'Barbecue Speciality': items.filter((i) => i.category === 'Barbecue Speciality'),
-  'Karahi & Handi': items.filter((i) => i.category === 'Karahi & Handi'),
-  Breads: items.filter((i) => i.category === 'Breads'),
-  Dessert: items.filter((i) => i.category === 'Dessert'),
-  Tea: items.filter((i) => i.category === 'Tea'),
-  Mocktails: items.filter((i) => i.category === 'Mocktails'),
-  Drinks: items.filter((i) => i.category === 'Drinks')
-}
+export const sectionItems: Record<string, Item[]> = categories.reduce((acc, cat) => {
+  acc[cat] = items.filter((item) => item.category === cat)
+  return acc
+}, {} as Record<string, Item[]>)
+
+export const branches: Branch[] = [
+  {
+    id: 'b1',
+    name: 'Zaffron Restaurant Akhtar Colony',
+    address: 'Akhtar Colony, DHA Phase 1, Karachi',
+    isOpen: true
+  },
+  {
+    id: 'b2',
+    name: 'Zaffron Clifton',
+    address: 'Block 4, Clifton, Karachi',
+    isOpen: true
+  }
+]

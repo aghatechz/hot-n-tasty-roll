@@ -12,7 +12,7 @@ export default function FloatingWidgets({ onOpenSearch }: FloatingWidgetsProps) 
   const [messages, setMessages] = useState<{ sender: 'user' | 'bot'; text: string }[]>([
     {
       sender: 'bot',
-      text: 'Salam! Welcome to Pathan Restaurant. How can I assist with your order today?'
+      text: 'Salam! Welcome to Zaffron Restaurant. How can I assist with your order today?'
     }
   ])
   const [input, setInput] = useState('')
@@ -26,10 +26,10 @@ export default function FloatingWidgets({ onOpenSearch }: FloatingWidgetsProps) 
     setInput('')
 
     setTimeout(() => {
-      let botReply = 'Thank you for contacting Pathan! For quick orders, call us at +92 339 072-8426.'
+      let botReply = 'Thank you for contacting Zaffron! For quick orders, call us at +92 339 072-8426.'
       const lower = userText.toLowerCase()
       if (lower.includes('menu') || lower.includes('karahi') || lower.includes('biryani')) {
-        botReply = 'Our Special Mutton Shinwari Karahi & Peshawari Chapli Kebabs are top favourites today!'
+        botReply = 'Our Special Zaffron Mutton Ribs & Peshawari Chapli Kebabs are top favourites today!'
       } else if (lower.includes('delivery') || lower.includes('location') || lower.includes('time')) {
         botReply = 'We deliver across Akhtar Colony, DHA & Clifton in Karachi! Delivery takes ~35 minutes.'
       }
@@ -102,7 +102,7 @@ export default function FloatingWidgets({ onOpenSearch }: FloatingWidgetsProps) 
                 <Sparkles size={18} />
               </div>
               <div>
-                <h4 className="font-serif italic text-lg font-bold leading-tight">Pathan AI Assistant</h4>
+                <h4 className="font-serif italic text-lg font-bold leading-tight">Zaffron AI Assistant</h4>
                 <p className="text-[10px] text-white/80 font-medium">Online | Instant Order Support</p>
               </div>
             </div>

@@ -54,7 +54,7 @@ export default function Header({
             <ChevronRight size={14} className="text-gray-400 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          {/* Optional Phone Order Button (Hidden on Mobile) */}
+          {/* Phone Order Button */}
           <a
             href="tel:+923390728426"
             className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full border border-gray-200 bg-white hover:border-[#b89d75] text-gray-700 text-xs font-bold transition shadow-xs"
@@ -66,12 +66,10 @@ export default function Header({
 
         {/* Center: Circular Brand Badge Hanging Over Banner */}
         <div className="absolute left-1/2 -translate-x-1/2 top-1.5 sm:top-2 z-50">
-          <div className="w-15 h-15 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white border-2 border-[#b89d75] shadow-xl flex items-center justify-center p-1.5 hover:scale-105 transition-transform cursor-pointer">
-            <img
-              src="https://assets.indolj.io/upload/1749891712-Pathan.jpg"
-              alt="Pathan Logo"
-              className="w-full h-full object-contain rounded-full"
-            />
+          <div className="w-15 h-15 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white border-2 border-[#b89d75] shadow-xl flex items-center justify-center p-1.5 hover:scale-105 transition-transform cursor-pointer group">
+            <span className="font-serif italic font-extrabold text-xl sm:text-2xl text-gray-900 tracking-tight group-hover:text-[#b89d75] transition-colors">
+              Zaffron
+            </span>
           </div>
         </div>
 
@@ -141,7 +139,7 @@ export default function Header({
                 className="p-3 rounded-2xl bg-[#FAF6F0] border border-[#b89d75]/30 flex items-center justify-between cursor-pointer hover:border-[#b89d75] transition"
               >
                 <div>
-                  <h4 className="font-bold text-sm text-gray-900">Pathan Restaurant Akhtar Colony</h4>
+                  <h4 className="font-bold text-sm text-gray-900">Zaffron Restaurant Akhtar Colony</h4>
                   <p className="text-xs text-gray-500">Akhtar Colony, DHA Phase 1, Karachi</p>
                 </div>
                 <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
