@@ -94,7 +94,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
         <p>© 2026 Zaffron Restaurant. All rights reserved.</p>
 
-        {/* Clean Text Developer Credit Button (Container / Border Removed) */}
+        {/* Clean Text Developer Credit Button */}
         <button
           onClick={() => setIsPopupOpen(true)}
           className="group inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer py-1"
@@ -153,9 +153,9 @@ export default function Footer() {
                 <ExternalLink size={18} className="text-gray-400 group-hover:text-emerald-600 transition" />
               </a>
 
-              {/* LinkedIn Card */}
+              {/* LinkedIn Card (Updated with User LinkedIn Link) */}
               <a
-                href="https://linkedin.com"
+                href="https://pk.linkedin.com/in/syed-irtiza-hussain-rizvi-668216402"
                 target="_blank"
                 rel="noreferrer"
                 className="p-4 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-blue-300 transition flex items-center justify-between group"
@@ -168,7 +168,7 @@ export default function Footer() {
                     <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-blue-600 transition">
                       LinkedIn
                     </h4>
-                    <p className="text-xs font-semibold text-gray-500 mt-0.5">Connect Profile</p>
+                    <p className="text-xs font-semibold text-gray-500 mt-0.5">Syed Irtiza Hussain Rizvi</p>
                   </div>
                 </div>
                 <ExternalLink size={18} className="text-gray-400 group-hover:text-blue-600 transition" />
