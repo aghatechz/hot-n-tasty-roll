@@ -27,10 +27,6 @@ export default function Footer() {
             <Clock size={16} className="text-[#b89d75]" />
             <span>Mon - Sun: 12:00 PM - 02:00 AM</span>
           </div>
-          <p className="text-xs text-emerald-400 font-semibold pt-1 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Kitchen Open for Delivery & Takeaway
-          </p>
         </div>
 
         {/* Col 3: Contact */}
