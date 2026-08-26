@@ -141,9 +141,6 @@ export default function Header({
                     <h4 className="font-bold text-sm text-gray-900">{b.name}</h4>
                     <p className="text-xs text-gray-500">{b.address}</p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-                    Open
-                  </span>
                 </div>
               ))
             ) : (
@@ -155,9 +152,6 @@ export default function Header({
                   <h4 className="font-bold text-sm text-gray-900">Zaffron Restaurant Karachi</h4>
                   <p className="text-xs text-gray-500">DHA Phase 1 & Clifton, Karachi</p>
                 </div>
-                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-                  Open
-                </span>
               </div>
             )}
           </div>
