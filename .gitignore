@@ -28,4 +28,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# html reference files
+*.html
+
 .vercel
