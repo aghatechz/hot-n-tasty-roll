@@ -62,7 +62,7 @@ export default function CartDrawer({
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                🚴 Delivery
+                Delivery
               </button>
               <button
                 onClick={() => setOrderType('pickup')}
@@ -72,7 +72,7 @@ export default function CartDrawer({
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                🛍️ Takeaway / Pickup
+                Takeaway / Pickup
               </button>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function CartDrawer({
               </div>
 
               <button
-                onClick={() => alert('Order Placed Successfully! Thank you for ordering from Pathan.')}
+                onClick={() => alert('Order Placed Successfully! Thank you for ordering from Zaffron.')}
                 className="w-full bg-[#c4a16c] hover:bg-[#b5905b] text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-md transition"
               >
                 <span>Proceed to Checkout</span>
