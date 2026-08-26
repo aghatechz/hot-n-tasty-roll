@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import Header from '@/components/Header'
-import Announcement from '@/components/Announcement'
 import Hero from '@/components/Hero'
 import MenuSections from '@/components/MenuSections'
+import CustomerReviews from '@/components/CustomerReviews'
 import InfoPanels from '@/components/InfoPanels'
 import Footer from '@/components/Footer'
 import CartDrawer from '@/components/CartDrawer'
@@ -12,87 +12,93 @@ import ItemModal from '@/components/ItemModal'
 import LocationModal from '@/components/LocationModal'
 import SearchModal from '@/components/SearchModal'
 import FloatingWidgets from '@/components/FloatingWidgets'
-
-import { CartItem, Item } from '@/types'
+import { items, branches } from '@/data/menuData'
+import { Item, CartItem } from '@/types'
 
 export default function Home() {
   const [cart, setCart] = useState<CartItem[]>([])
-  const [orderType, setOrderType] = useState<'delivery' | 'pickup'>('delivery')
-  const [selectedLocation, setSelectedLocation] = useState<string>('Akhtar Colony')
-  const [activeItem, setActiveItem] = useState<Item | null>(null)
-
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const [selectedItem, setSelectedItem] = useState<Item | null>(null)
+  const [selectedLocation, setSelectedLocation] = useState('Akhtar Colony')
+  const [orderType, setOrderType] = useState<'delivery' | 'pickup'>('delivery')
   const [isLocationOpen, setIsLocationOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
 
-  // Cart operations
-  const handleAddToCart = (item: Item, quantity = 1, instructions = '') => {
-    setCart((prev) => {
-      const existingIndex = prev.findIndex((ci) => ci.item.id === item.id)
+  const totalCartItemsCount = cart.reduce((total, item) => total + item.quantity, 0)
+
+  const handleAddToCart = (itemToAdd: Item, quantity: number = 1, instructions: string = '') => {
+    setCart((prevCart) => {
+      const existingIndex = prevCart.findIndex((i) => i.item.id === itemToAdd.id)
       if (existingIndex > -1) {
-        const updated = [...prev]
+        const updated = [...prevCart]
         updated[existingIndex].quantity += quantity
         if (instructions) updated[existingIndex].instructions = instructions
         return updated
       }
-      return [...prev, { item, quantity, instructions }]
+      return [...prevCart, { item: itemToAdd, quantity, instructions }]
     })
   }
 
-  const handleUpdateQuantity = (id: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((ci) => {
-          if (ci.item.id === id) {
-            const newQty = ci.quantity + delta
-            return newQty > 0 ? { ...ci, quantity: newQty } : null
-          }
-          return ci
-        })
-        .filter(Boolean) as CartItem[]
-    )
+  const handleUpdateQuantity = (itemId: string, newQuantity: number) => {
+    if (newQuantity <= 0) {
+      setCart((prev) => prev.filter((i) => i.item.id !== itemId))
+    } else {
+      setCart((prev) =>
+        prev.map((i) => (i.item.id === itemId ? { ...i, quantity: newQuantity } : i))
+      )
+    }
   }
 
-  const handleRemoveItem = (id: string) => {
-    setCart((prev) => prev.filter((ci) => ci.item.id !== id))
+  const handleRemoveItem = (itemId: string) => {
+    setCart((prev) => prev.filter((i) => i.item.id !== itemId))
   }
-
-  const handleSaveLocation = (newType: 'delivery' | 'pickup', newLocation: string) => {
-    setOrderType(newType)
-    setSelectedLocation(newLocation)
-  }
-
-  const totalCartItemsCount = cart.reduce((sum, ci) => sum + ci.quantity, 0)
 
   return (
-    <main className="min-h-screen bg-[#f8f6f0] text-[#222] font-sans antialiased">
-      <Announcement />
-
+    <div className="min-h-screen flex flex-col bg-[#fffdfb] font-sans antialiased text-gray-900 selection:bg-[#b89d75] selection:text-white">
+      {/* Header Bar */}
       <Header
         cartCount={totalCartItemsCount}
         orderType={orderType}
         selectedLocation={selectedLocation}
+        branches={branches}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenLocation={() => setIsLocationOpen(true)}
       />
 
-      <div>
+      {/* Main Page Content */}
+      <main className="flex-1">
+        {/* Dark Hero Food Slider Banner */}
         <Hero />
+
+        {/* Category Navigation Strip & Dynamic Menu Grid */}
         <MenuSections
-          onSelectItem={(item) => setActiveItem(item)}
+          onSelectItem={(item) => setSelectedItem(item)}
           onQuickAdd={(item) => handleAddToCart(item, 1)}
           onOpenSearch={() => setIsSearchOpen(true)}
         />
-        <InfoPanels />
-      </div>
 
+        {/* Customer Reviews Section */}
+        <CustomerReviews />
+
+        {/* Info & Location Cards */}
+        <InfoPanels />
+      </main>
+
+      {/* Footer Section */}
       <Footer />
 
-      {/* Floating Corner Widgets (WhatsApp, Left Search, Right AI Chatbot) */}
+      {/* Floating WhatsApp, Chatbot & Search Widgets */}
       <FloatingWidgets onOpenSearch={() => setIsSearchOpen(true)} />
 
-      {/* Drawers & Modals */}
+      {/* Item Detail Modal */}
+      <ItemModal
+        item={selectedItem}
+        onClose={() => setSelectedItem(null)}
+        onAddToCart={handleAddToCart}
+      />
+
+      {/* Cart Drawer */}
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
@@ -101,25 +107,28 @@ export default function Home() {
         onRemoveItem={handleRemoveItem}
       />
 
-      <ItemModal
-        item={activeItem}
-        onClose={() => setActiveItem(null)}
-        onAddToCart={handleAddToCart}
-      />
-
+      {/* Location Selector Popup Modal */}
       <LocationModal
         isOpen={isLocationOpen}
-        orderType={orderType}
-        selectedLocation={selectedLocation}
-        onSave={handleSaveLocation}
         onClose={() => setIsLocationOpen(false)}
+        selectedLocation={selectedLocation}
+        orderType={orderType}
+        onSave={(type, loc) => {
+          setOrderType(type)
+          setSelectedLocation(loc)
+        }}
       />
 
+      {/* Fullscreen Search Modal */}
       <SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
-        onSelectItem={(item) => setActiveItem(item)}
+        items={items}
+        onSelectItem={(item) => {
+          setIsSearchOpen(false)
+          setSelectedItem(item)
+        }}
       />
-    </main>
+    </div>
   )
 }

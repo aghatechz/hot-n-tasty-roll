@@ -30,28 +30,28 @@ export default function Header({
 
   return (
     <header className="relative z-40 bg-[#fffdfb] border-b border-gray-200/60 shadow-xs font-sans">
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between relative">
+      <div className="max-w-[1600px] mx-auto px-2.5 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between relative">
         
-        {/* Left Side: Delivery / Pick-Up Location Pill Button */}
-        <div className="flex items-center gap-2">
+        {/* Left Side: Delivery / Pick-Up Location Pill Button (Compact on Mobile) */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={onOpenLocation}
-            className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-gray-300 bg-white hover:border-[#b89d75] hover:bg-[#FAF6F0] transition-all shadow-xs group cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-gray-300 bg-white hover:border-[#b89d75] hover:bg-[#FAF6F0] transition-all shadow-xs group cursor-pointer"
           >
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FAF6F0] group-hover:bg-[#b89d75] group-hover:text-white text-[#b89d75] flex items-center justify-center transition-colors shrink-0">
-              <MapPin size={14} />
+            <div className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FAF6F0] group-hover:bg-[#b89d75] group-hover:text-white text-[#b89d75] flex items-center justify-center transition-colors shrink-0">
+              <MapPin size={13} />
             </div>
 
             <div className="text-left leading-tight">
-              <span className="hidden sm:block text-[9px] font-extrabold uppercase tracking-widest text-gray-400">
+              <span className="hidden md:block text-[9px] font-extrabold uppercase tracking-widest text-gray-400">
                 {orderType === 'delivery' ? 'DELIVERY' : 'PICK-UP'}
               </span>
-              <span className="block text-xs sm:text-sm font-bold text-gray-900 truncate max-w-[90px] min-[400px]:max-w-[120px] sm:max-w-[160px]">
+              <span className="block text-[11px] sm:text-sm font-bold text-gray-900 truncate max-w-[70px] min-[380px]:max-w-[95px] sm:max-w-[160px]">
                 {displayLocation}
               </span>
             </div>
 
-            <ChevronRight size={14} className="text-gray-400 group-hover:translate-x-0.5 transition-transform" />
+            <ChevronRight size={12} className="text-gray-400 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
           {/* Phone Order Button */}
@@ -66,33 +66,35 @@ export default function Header({
 
         {/* Center: Circular Brand Badge Hanging Over Banner */}
         <div className="absolute left-1/2 -translate-x-1/2 top-1.5 sm:top-2 z-50">
-          <div className="w-15 h-15 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white border-2 border-[#b89d75] shadow-xl flex items-center justify-center p-1.5 hover:scale-105 transition-transform cursor-pointer group">
-            <span className="font-serif italic font-extrabold text-xl sm:text-2xl text-gray-900 tracking-tight group-hover:text-[#b89d75] transition-colors">
+          <div className="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white border-2 border-[#b89d75] shadow-xl flex items-center justify-center p-1 sm:p-1.5 hover:scale-105 transition-transform cursor-pointer group">
+            <span className="font-serif italic font-extrabold text-base sm:text-2xl text-gray-900 tracking-tight group-hover:text-[#b89d75] transition-colors">
               Zaffron
             </span>
           </div>
         </div>
 
         {/* Right Side Action Buttons */}
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           {/* Header Search Button */}
           <button
             onClick={onOpenSearch}
-            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-[#FAF6F0] hover:text-[#b89d75] text-gray-700 flex items-center justify-center transition shadow-xs cursor-pointer"
+            className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-[#FAF6F0] hover:text-[#b89d75] text-gray-700 flex items-center justify-center transition shadow-xs cursor-pointer"
             title="Search dishes"
           >
-            <Search size={18} />
+            <Search size={16} className="sm:hidden" />
+            <Search size={18} className="hidden sm:block" />
           </button>
 
           {/* Cart Drawer Trigger */}
           <button
             onClick={onOpenCart}
-            className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-[#FAF6F0] hover:text-[#b89d75] text-gray-700 flex items-center justify-center transition shadow-xs cursor-pointer"
+            className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-[#FAF6F0] hover:text-[#b89d75] text-gray-700 flex items-center justify-center transition shadow-xs cursor-pointer"
             title="View Cart"
           >
-            <ShoppingBag size={18} />
+            <ShoppingBag size={16} className="sm:hidden" />
+            <ShoppingBag size={18} className="hidden sm:block" />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-[#b89d75] text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-in zoom-in">
+              <span className="absolute -top-1 -right-1 bg-[#b89d75] text-white text-[9px] sm:text-[10px] font-extrabold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shadow-md animate-in zoom-in">
                 {cartCount}
               </span>
             )}
@@ -101,9 +103,9 @@ export default function Header({
           {/* Mobile Drawer Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center transition cursor-pointer"
+            className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center transition cursor-pointer"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
