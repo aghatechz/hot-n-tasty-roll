@@ -48,25 +48,30 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Col 4: Socials */}
+        {/* Col 4: Socials (Matching Real Official Brand Colored Icons from Screenshot) */}
         <div className="space-y-4">
           <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Follow Us</h4>
-          <div className="flex gap-3">
+          <div className="flex gap-3.5 items-center">
+            {/* Official Facebook Blue Circle Button */}
             <a
               href="https://facebook.com"
               target="_blank"
               rel="noreferrer"
-              className="w-10 h-10 rounded-full bg-gray-900 hover:bg-[#b89d75] text-white flex items-center justify-center transition"
+              className="w-11 h-11 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform"
+              title="Follow on Facebook"
             >
-              <Facebook size={18} />
+              <Facebook size={22} className="fill-white stroke-none" />
             </a>
+
+            {/* Official Instagram Gradient Button */}
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="w-10 h-10 rounded-full bg-gray-900 hover:bg-[#b89d75] text-white flex items-center justify-center transition"
+              className="w-11 h-11 rounded-[14px] bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform"
+              title="Follow on Instagram"
             >
-              <Instagram size={18} />
+              <Instagram size={22} className="stroke-[2.2]" />
             </a>
           </div>
         </div>
