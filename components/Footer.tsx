@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Clock, MapPin, Phone, Instagram, Facebook, X, ExternalLink, MessageCircle, Linkedin } from 'lucide-react'
+import { Clock, MapPin, Phone, X, ExternalLink, MessageCircle, Linkedin } from 'lucide-react'
 
 export default function Footer() {
   const [isPopupOpen, setIsPopupOpen] = useState(false)
@@ -48,30 +48,36 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Col 4: Socials (Matching Real Official Brand Colored Icons from Screenshot) */}
+        {/* Col 4: Socials (Exact Match with User Screenshot) */}
         <div className="space-y-4">
           <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Follow Us</h4>
-          <div className="flex gap-3.5 items-center">
-            {/* Official Facebook Blue Circle Button */}
+          <div className="flex gap-4 items-center">
+            {/* Official Facebook Blue Circle SVG */}
             <a
               href="https://facebook.com"
               target="_blank"
               rel="noreferrer"
-              className="w-11 h-11 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform"
+              className="hover:scale-110 transition-transform inline-block"
               title="Follow on Facebook"
             >
-              <Facebook size={22} className="fill-white stroke-none" />
+              <svg className="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 36 36" fill="none">
+                <path fill="#1877F2" d="M36 18C36 8.059 27.941 0 18 0S0 8.059 0 18c0 8.986 6.589 16.435 15.188 17.78V23.203h-4.346V18h4.346v-3.961c0-4.29 2.556-6.66 6.466-6.66 1.873 0 3.832.334 3.832.334v4.213h-2.159c-2.126 0-2.79 1.319-2.79 2.673V18h4.748l-.759 5.203h-3.989v12.577C29.411 34.435 36 26.986 36 18z" />
+              </svg>
             </a>
 
-            {/* Official Instagram Gradient Button */}
+            {/* Official Instagram Pink-Red Camera Outline SVG */}
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="w-11 h-11 rounded-[14px] bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform"
+              className="hover:scale-110 transition-transform inline-block"
               title="Follow on Instagram"
             >
-              <Instagram size={22} className="stroke-[2.2]" />
+              <svg className="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="#E1306C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="6" ry="6" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
             </a>
           </div>
         </div>
