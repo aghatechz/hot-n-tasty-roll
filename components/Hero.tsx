@@ -20,7 +20,7 @@ const heroSlides = [
     id: 3,
     title: 'Kabuli Pulao',
     subtitle: 'Rich Mutton Stock & Sweet Carrots',
-    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=1600&q=80'
+    image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1600&q=80'
   }
 ]
 
@@ -58,7 +58,7 @@ export default function Hero() {
         {/* Dark Vignette Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
 
-        {/* Banner Content (Serif Italic Title with Responsive Mobile Padding) */}
+        {/* Banner Content */}
         <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 px-12 sm:px-20 text-white max-w-2xl space-y-2 sm:space-y-3">
           <span className="text-[#b89d75] font-bold text-[10px] sm:text-sm tracking-widest uppercase block">
             {slide.subtitle}
@@ -75,7 +75,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Navigation Arrows (Positioned safely away from text) */}
+        {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
           className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-white/90 text-white hover:text-gray-900 backdrop-blur-md shadow-lg flex items-center justify-center transition-all duration-200"

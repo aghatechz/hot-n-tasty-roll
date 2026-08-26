@@ -33,7 +33,7 @@ export const items: Item[] = [
     price: 350,
     priceFormatted: 'Rs. 350',
     category: 'Starters',
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -43,7 +43,7 @@ export const items: Item[] = [
     price: 299,
     priceFormatted: 'Rs. 299',
     category: 'Starters',
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
   },
 
   // CHEF SPECIAL
@@ -54,7 +54,7 @@ export const items: Item[] = [
     price: 2850,
     priceFormatted: 'Rs. 2,850',
     category: 'Chef Special',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -64,7 +64,7 @@ export const items: Item[] = [
     price: 2450,
     priceFormatted: 'Rs. 2,450',
     category: 'Chef Special',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
     isPopular: true,
     isSpicy: true
   },
@@ -77,17 +77,18 @@ export const items: Item[] = [
     price: 490,
     priceFormatted: 'Rs. 490',
     category: 'Rice',
-    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
     id: 'r2',
     name: 'Peshawari Kabuli Pulao',
-    description: 'Traditional Pashtun pulao topped with sweet caramelized carrots and raisins.',
+    description: 'Traditional Pashtun pulao topped with sweet caramelized carrots, raisins, and juicy meat.',
     price: 890,
     priceFormatted: 'Rs. 890',
     category: 'Rice',
-    image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80',
+    isPopular: true
   },
 
   // BARBECUE
@@ -98,7 +99,7 @@ export const items: Item[] = [
     price: 650,
     priceFormatted: 'Rs. 650',
     category: 'Barbecue',
-    image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80',
     isPopular: true,
     isSpicy: true
   },
@@ -109,7 +110,7 @@ export const items: Item[] = [
     price: 780,
     priceFormatted: 'Rs. 780',
     category: 'Barbecue',
-    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'bbq3',
@@ -118,7 +119,7 @@ export const items: Item[] = [
     price: 890,
     priceFormatted: 'Rs. 890',
     category: 'Barbecue',
-    image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80'
   },
 
   // BARBECUE SPECIALITY
@@ -129,7 +130,7 @@ export const items: Item[] = [
     price: 1150,
     priceFormatted: 'Rs. 1,150',
     category: 'Barbecue Speciality',
-    image: 'https://images.unsplash.com/photo-1610057099443-f63a1586a117?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1610057099443-f63a1586a117?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -139,7 +140,7 @@ export const items: Item[] = [
     price: 920,
     priceFormatted: 'Rs. 920',
     category: 'Barbecue Speciality',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
   },
 
   // KARAHI & HANDI
@@ -150,7 +151,7 @@ export const items: Item[] = [
     price: 1450,
     priceFormatted: 'Rs. 1,450',
     category: 'Karahi & Handi',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -160,7 +161,7 @@ export const items: Item[] = [
     price: 1350,
     priceFormatted: 'Rs. 1,350',
     category: 'Karahi & Handi',
-    image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'kh3',
@@ -169,7 +170,7 @@ export const items: Item[] = [
     price: 1390,
     priceFormatted: 'Rs. 1,390',
     category: 'Karahi & Handi',
-    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80'
   },
 
   // BREADS
@@ -180,7 +181,7 @@ export const items: Item[] = [
     price: 90,
     priceFormatted: 'Rs. 90',
     category: 'Breads',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'b2',
@@ -189,7 +190,7 @@ export const items: Item[] = [
     price: 110,
     priceFormatted: 'Rs. 110',
     category: 'Breads',
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80'
   },
 
   // DESSERT
@@ -200,7 +201,7 @@ export const items: Item[] = [
     price: 320,
     priceFormatted: 'Rs. 320',
     category: 'Dessert',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -210,7 +211,7 @@ export const items: Item[] = [
     price: 220,
     priceFormatted: 'Rs. 220',
     category: 'Dessert',
-    image: 'https://images.unsplash.com/photo-1605197586548-0de1b9e0757a?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1605197586548-0de1b9e0757a?auto=format&fit=crop&w=800&q=80'
   },
 
   // TEA
@@ -221,7 +222,7 @@ export const items: Item[] = [
     price: 150,
     priceFormatted: 'Rs. 150',
     category: 'Tea',
-    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
     isPopular: true
   },
   {
@@ -231,7 +232,7 @@ export const items: Item[] = [
     price: 120,
     priceFormatted: 'Rs. 120',
     category: 'Tea',
-    image: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80'
   },
 
   // MOCKTAILS
@@ -242,7 +243,7 @@ export const items: Item[] = [
     price: 380,
     priceFormatted: 'Rs. 380',
     category: 'Mocktails',
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
   },
 
   // DRINKS
@@ -253,7 +254,7 @@ export const items: Item[] = [
     price: 280,
     priceFormatted: 'Rs. 280',
     category: 'Drinks',
-    image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'dr2',
@@ -262,7 +263,7 @@ export const items: Item[] = [
     price: 120,
     priceFormatted: 'Rs. 120',
     category: 'Drinks',
-    image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80'
   }
 ]
 
