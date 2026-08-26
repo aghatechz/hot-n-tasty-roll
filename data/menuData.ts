@@ -15,8 +15,8 @@ export const categories = [
 ]
 
 export const locationsList = [
+  'DHA, Karachi',
   'Akhtar Colony, Karachi',
-  'DHA Phase 1, Karachi',
   'DHA Phase 5, Karachi',
   'DHA Phase 6, Karachi',
   'Clifton Block 4, Karachi',

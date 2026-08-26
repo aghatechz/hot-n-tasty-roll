@@ -34,14 +34,14 @@ export default function LocationModal({
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         () => {
-          setLocation('DHA Phase 1, Karachi')
+          setLocation('DHA, Karachi')
         },
         () => {
-          setLocation('DHA Phase 1, Karachi')
+          setLocation('DHA, Karachi')
         }
       )
     } else {
-      setLocation('DHA Phase 1, Karachi')
+      setLocation('DHA, Karachi')
     }
   }
 

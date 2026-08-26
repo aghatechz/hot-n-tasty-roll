@@ -26,7 +26,7 @@ export default function Header({
   onOpenSearch
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const displayLocation = selectedLocation || location || 'DHA Phase 1, Karachi'
+  const displayLocation = selectedLocation || location || 'DHA, Karachi'
 
   return (
     <header className="relative z-40 bg-[#fffdfb] border-b border-gray-200/60 shadow-xs font-sans">
