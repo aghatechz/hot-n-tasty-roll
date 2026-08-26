@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageSquare, Search, ChevronUp, X, Send, Sparkles } from 'lucide-react'
+import { MessageSquare, X, Send, Sparkles } from 'lucide-react'
 
 interface FloatingWidgetsProps {
   onOpenSearch: () => void
@@ -38,59 +38,31 @@ export default function FloatingWidgets({ onOpenSearch }: FloatingWidgetsProps) 
     }, 600)
   }
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <>
-      {/* Bottom-Left Quick Search Floating Button (Hidden on Mobile to avoid layout collision) */}
-      <button
-        onClick={onOpenSearch}
-        className="hidden md:flex fixed left-6 bottom-6 z-40 w-12 h-12 rounded-2xl bg-[#b89d75] hover:bg-[#a68b65] text-white items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
-        title="Quick Search"
+      {/* Bottom-Left Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/923390728426"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed left-4 sm:left-6 bottom-4 sm:bottom-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all cursor-pointer group"
+        title="Order via WhatsApp"
       >
-        <Search size={22} />
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+          alt="WhatsApp"
+          className="w-7 h-7 object-contain"
+        />
+      </a>
+
+      {/* Bottom-Right Floating AI Assistant Chatbot Button (Clean, no green dot) */}
+      <button
+        onClick={() => setChatOpen(!chatOpen)}
+        className="fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#b89d75] hover:bg-[#a68b65] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all cursor-pointer"
+        title="AI Assistant Chat"
+      >
+        {chatOpen ? <X size={24} /> : <MessageSquare size={24} />}
       </button>
-
-      {/* Bottom-Right Stacked Floating Action Buttons (WhatsApp + Chatbot + Scroll-Top) */}
-      <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
-        {/* Scroll To Top Button */}
-        <button
-          onClick={scrollToTop}
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-gray-200 text-gray-700 shadow-lg hover:bg-gray-100 flex items-center justify-center transition hover:scale-110 active:scale-95 cursor-pointer"
-          title="Scroll to Top"
-        >
-          <ChevronUp size={20} />
-        </button>
-
-        {/* Floating WhatsApp Chat Button */}
-        <a
-          href="https://wa.me/923390728426"
-          target="_blank"
-          rel="noreferrer"
-          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all cursor-pointer group"
-          title="Order via WhatsApp"
-        >
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-            alt="WhatsApp"
-            className="w-7 h-7 object-contain"
-          />
-        </a>
-
-        {/* AI Assistant Chatbot Trigger Button */}
-        <button
-          onClick={() => setChatOpen(!chatOpen)}
-          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#b89d75] hover:bg-[#a68b65] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all cursor-pointer relative"
-          title="AI Assistant Chat"
-        >
-          {chatOpen ? <X size={24} /> : <MessageSquare size={24} />}
-          {!chatOpen && (
-            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white animate-pulse" />
-          )}
-        </button>
-      </div>
 
       {/* AI Assistant Floating Chat Window Popup */}
       {chatOpen && (
