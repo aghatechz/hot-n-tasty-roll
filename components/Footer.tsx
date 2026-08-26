@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Col 4: Socials (Exact Match with User Screenshot) */}
+        {/* Col 4: Socials */}
         <div className="space-y-4">
           <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Follow Us</h4>
           <div className="flex gap-4 items-center">
@@ -90,17 +90,17 @@ export default function Footer() {
         </h2>
       </div>
 
-      {/* Footer Bottom Bar with "Designed & Developed by Agha" Pill */}
+      {/* Footer Bottom Bar */}
       <div className="max-w-7xl mx-auto px-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
         <p>© 2026 Zaffron Restaurant. All rights reserved.</p>
 
-        {/* Developer Credit Pill Button */}
+        {/* Clean Text Developer Credit Button (Container / Border Removed) */}
         <button
           onClick={() => setIsPopupOpen(true)}
-          className="group inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-gray-700 bg-gray-900/90 hover:bg-black text-gray-200 hover:border-[#b89d75] shadow-lg transition-all duration-300 cursor-pointer"
+          className="group inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer py-1"
         >
-          <span className="text-gray-300 font-medium">Designed & Developed by</span>
-          <span className="font-black text-white group-hover:text-[#b89d75] transition-colors">Agha</span>
+          <span>Designed & Developed by</span>
+          <span className="font-bold text-white group-hover:text-[#b89d75] transition-colors">Agha</span>
         </button>
       </div>
 
