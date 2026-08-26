@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Clock, MapPin, Phone, X, ExternalLink, MessageCircle, Linkedin, Github } from 'lucide-react'
+import { Clock, MapPin, Phone, X, ExternalLink, MessageCircle, Linkedin, Github, Send } from 'lucide-react'
 
 export default function Footer() {
   const [isPopupOpen, setIsPopupOpen] = useState(false)
@@ -104,11 +104,11 @@ export default function Footer() {
         </button>
       </div>
 
-      {/* Get In Touch Popup Modal (Updated with Typography + GitHub + No Red Dot) */}
+      {/* Get In Touch Popup Modal */}
       {isPopupOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <div
-            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200 border border-gray-100 font-sans"
+            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 border border-gray-100 font-sans max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -132,18 +132,18 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Popup Contact Links */}
-            <div className="space-y-3">
+            {/* Popup Contact Links List */}
+            <div className="space-y-2.5">
               {/* WhatsApp Card */}
               <a
                 href="https://wa.me/923306853209"
                 target="_blank"
                 rel="noreferrer"
-                className="p-4 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-emerald-300 transition flex items-center justify-between group"
+                className="p-3.5 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-emerald-300 transition flex items-center justify-between group"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
-                    <MessageCircle size={22} className="fill-emerald-600 stroke-none" />
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
+                    <MessageCircle size={20} className="fill-emerald-600 stroke-none" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-emerald-600 transition">
@@ -152,7 +152,7 @@ export default function Footer() {
                     <p className="text-xs font-semibold text-gray-500 mt-0.5">+92 330 6853209</p>
                   </div>
                 </div>
-                <ExternalLink size={18} className="text-gray-400 group-hover:text-emerald-600 transition" />
+                <ExternalLink size={16} className="text-gray-400 group-hover:text-emerald-600 transition" />
               </a>
 
               {/* LinkedIn Card */}
@@ -160,11 +160,11 @@ export default function Footer() {
                 href="https://pk.linkedin.com/in/syed-irtiza-hussain-rizvi-668216402"
                 target="_blank"
                 rel="noreferrer"
-                className="p-4 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-blue-300 transition flex items-center justify-between group"
+                className="p-3.5 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-blue-300 transition flex items-center justify-between group"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-blue-100/80 text-blue-600 flex items-center justify-center shrink-0">
-                    <Linkedin size={22} className="fill-blue-600 stroke-none" />
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-100/80 text-blue-600 flex items-center justify-center shrink-0">
+                    <Linkedin size={20} className="fill-blue-600 stroke-none" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-blue-600 transition">
@@ -173,28 +173,70 @@ export default function Footer() {
                     <p className="text-xs font-semibold text-gray-500 mt-0.5">Syed Irtiza Hussain Rizvi</p>
                   </div>
                 </div>
-                <ExternalLink size={18} className="text-gray-400 group-hover:text-blue-600 transition" />
+                <ExternalLink size={16} className="text-gray-400 group-hover:text-blue-600 transition" />
               </a>
 
               {/* GitHub Card */}
               <a
-                href="https://github.com/aghatechz/restaurant-website"
+                href="https://github.com/aghatechz"
                 target="_blank"
                 rel="noreferrer"
-                className="p-4 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-purple-300 transition flex items-center justify-between group"
+                className="p-3.5 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-purple-300 transition flex items-center justify-between group"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-purple-100/80 text-purple-700 flex items-center justify-center shrink-0">
-                    <Github size={22} className="fill-purple-700 stroke-none" />
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-purple-100/80 text-purple-700 flex items-center justify-center shrink-0">
+                    <Github size={20} className="fill-purple-700 stroke-none" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-purple-700 transition">
                       GitHub
                     </h4>
-                    <p className="text-xs font-semibold text-gray-500 mt-0.5">aghatechz / View Repositories</p>
+                    <p className="text-xs font-semibold text-gray-500 mt-0.5">@aghatechz</p>
                   </div>
                 </div>
-                <ExternalLink size={18} className="text-gray-400 group-hover:text-purple-700 transition" />
+                <ExternalLink size={16} className="text-gray-400 group-hover:text-purple-700 transition" />
+              </a>
+
+              {/* Discord Card */}
+              <a
+                href="https://discord.com/users/aghatechz"
+                target="_blank"
+                rel="noreferrer"
+                className="p-3.5 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-indigo-300 transition flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0 font-extrabold text-xs">
+                    💬
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-indigo-600 transition">
+                      Discord
+                    </h4>
+                    <p className="text-xs font-semibold text-gray-500 mt-0.5">@aghatechz</p>
+                  </div>
+                </div>
+                <ExternalLink size={16} className="text-gray-400 group-hover:text-indigo-600 transition" />
+              </a>
+
+              {/* Telegram Card */}
+              <a
+                href="https://t.me/aghatechz"
+                target="_blank"
+                rel="noreferrer"
+                className="p-3.5 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-sky-300 transition flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-sky-100/80 text-sky-600 flex items-center justify-center shrink-0">
+                    <Send size={18} className="fill-sky-600 stroke-none" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-sky-600 transition">
+                      Telegram
+                    </h4>
+                    <p className="text-xs font-semibold text-gray-500 mt-0.5">@aghatechz</p>
+                  </div>
+                </div>
+                <ExternalLink size={16} className="text-gray-400 group-hover:text-sky-600 transition" />
               </a>
             </div>
           </div>
