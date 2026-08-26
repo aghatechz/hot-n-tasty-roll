@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Clock, MapPin, Phone, X, ExternalLink, MessageCircle, Linkedin } from 'lucide-react'
+import { Clock, MapPin, Phone, X, ExternalLink, MessageCircle, Linkedin, Github } from 'lucide-react'
 
 export default function Footer() {
   const [isPopupOpen, setIsPopupOpen] = useState(false)
@@ -104,26 +104,28 @@ export default function Footer() {
         </button>
       </div>
 
-      {/* Get In Touch Popup Modal */}
+      {/* Get In Touch Popup Modal (Updated with Typography + GitHub + No Red Dot) */}
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <div
-            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200 border border-gray-100"
+            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200 border border-gray-100 font-sans"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-                <span className="font-extrabold text-xs tracking-wider uppercase text-gray-700">
-                  GET IN TOUCH
+              <div>
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#b89d75] block">
+                  CONTACT DEVELOPER
                 </span>
+                <h3 className="font-serif italic text-2xl font-bold text-gray-900 leading-tight">
+                  Get In Touch
+                </h3>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-gray-400">Agha</span>
+                <span className="text-xs font-bold text-gray-400 font-serif italic">Agha</span>
                 <button
                   onClick={() => setIsPopupOpen(false)}
-                  className="p-1 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition"
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition"
                 >
                   <X size={18} />
                 </button>
@@ -153,7 +155,7 @@ export default function Footer() {
                 <ExternalLink size={18} className="text-gray-400 group-hover:text-emerald-600 transition" />
               </a>
 
-              {/* LinkedIn Card (Updated with User LinkedIn Link) */}
+              {/* LinkedIn Card */}
               <a
                 href="https://pk.linkedin.com/in/syed-irtiza-hussain-rizvi-668216402"
                 target="_blank"
@@ -172,6 +174,27 @@ export default function Footer() {
                   </div>
                 </div>
                 <ExternalLink size={18} className="text-gray-400 group-hover:text-blue-600 transition" />
+              </a>
+
+              {/* GitHub Card */}
+              <a
+                href="https://github.com/aghatechz/restaurant-website"
+                target="_blank"
+                rel="noreferrer"
+                className="p-4 rounded-2xl border border-gray-100 bg-[#f9fafb] hover:bg-[#f3f4f6] hover:border-purple-300 transition flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-2xl bg-purple-100/80 text-purple-700 flex items-center justify-center shrink-0">
+                    <Github size={22} className="fill-purple-700 stroke-none" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-sm text-gray-900 group-hover:text-purple-700 transition">
+                      GitHub
+                    </h4>
+                    <p className="text-xs font-semibold text-gray-500 mt-0.5">aghatechz / View Repositories</p>
+                  </div>
+                </div>
+                <ExternalLink size={18} className="text-gray-400 group-hover:text-purple-700 transition" />
               </a>
             </div>
           </div>
