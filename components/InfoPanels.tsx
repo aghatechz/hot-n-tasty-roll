@@ -17,7 +17,7 @@ export default function InfoPanels() {
             Order Online from Zaffron
           </h2>
           <p className="text-gray-600 text-sm leading-relaxed max-w-md">
-            Fresh, piping hot Desi Karahis, Kebabs & Biryani delivered directly to your doorstep in Karachi with real-time order tracking.
+            Fresh, piping hot Desi Karahis, Kebabs & Biryani delivered directlyyy to your doorstep in Karachi with real-time order tracking.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 600, behavior: 'smooth' })}
