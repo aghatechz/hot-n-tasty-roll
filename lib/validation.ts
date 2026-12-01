@@ -1,5 +1,7 @@
 import { getLiveMenuCatalog } from '@/lib/menuStore'
-import { OrderItemRecord, OrderStatus } from '@/types'
+import { OrderItemRecord, OrderStatus, PaymentMethod } from '@/types'
+
+export const VALID_PAYMENT_METHODS: PaymentMethod[] = ['cash', 'easypaisa', 'jazzcash', 'card']
 
 export const VALID_ORDER_STATUSES: OrderStatus[] = [
   'pending',
@@ -23,6 +25,7 @@ export type ValidatedOrderPayload = {
   location: string
   address: string
   notes: string
+  paymentMethod: PaymentMethod
   items: OrderItemRecord[]
   subtotal: number
   deliveryFee: number
@@ -49,6 +52,10 @@ export async function validateAndPriceOrder(
   const location = cleanText(body.location, 120) || 'Malir 15, Muhabbat Nagar, Karachi'
   const address = cleanText(body.address, 250)
   const notes = cleanText(body.notes, 300)
+  const rawPayment = typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().toLowerCase() : 'cash'
+  const paymentMethod: PaymentMethod = VALID_PAYMENT_METHODS.includes(rawPayment as PaymentMethod)
+    ? (rawPayment as PaymentMethod)
+    : 'cash'
 
   if (customerName.length < 2) {
     return { ok: false, error: 'Please enter a valid customer name (at least 2 characters).' }
@@ -133,6 +140,7 @@ export async function validateAndPriceOrder(
       location,
       address: orderType === 'pickup' ? 'Self Pick-Up at Shop #9, Malir 15, Karachi' : address,
       notes,
+      paymentMethod,
       items: pricedItems,
       subtotal,
       deliveryFee,

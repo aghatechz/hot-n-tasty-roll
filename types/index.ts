@@ -50,6 +50,8 @@ export type OrderItemRecord = {
   instructions?: string
 }
 
+export type PaymentMethod = 'cash' | 'easypaisa' | 'jazzcash' | 'card'
+
 export type OrderRecord = {
   id: string
   orderNumber: string
@@ -59,7 +61,7 @@ export type OrderRecord = {
   location: string
   address: string
   notes: string
-  paymentMethod: 'cash'
+  paymentMethod: PaymentMethod
   items: OrderItemRecord[]
   subtotal: number
   deliveryFee: number

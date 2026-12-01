@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   Search,
   Edit3,
@@ -40,7 +40,13 @@ const PRESET_IMAGES = [
   { label: 'Paratha', path: '/menu/paratha.jpg' }
 ]
 
-export default function MenuManager() {
+interface MenuManagerProps {
+  initialCategory?: string
+}
+
+const ITEMS_PER_PAGE = 24
+
+export default function MenuManager({ initialCategory }: MenuManagerProps) {
   const [items, setItems] = useState<Item[]>([])
   const [categories, setCategories] = useState<string[]>([])
   const [deliveryFee, setDeliveryFee] = useState<number>(150)
@@ -48,11 +54,19 @@ export default function MenuManager() {
   const [feeSaved, setFeeSaved] = useState(false)
   const [overridesCount, setOverridesCount] = useState(0)
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL')
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'ALL')
   const [searchQuery, setSearchQuery] = useState('')
   const [onlyCustomized, setOnlyCustomized] = useState(false)
+  const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [errorMsg, setErrorMsg] = useState('')
+
+  useEffect(() => {
+    if (initialCategory) {
+      setSelectedCategory(initialCategory)
+      setPage(1)
+    }
+  }, [initialCategory])
 
   const [editingItem, setEditingItem] = useState<Item | null>(null)
   const [editName, setEditName] = useState('')
@@ -234,19 +248,31 @@ export default function MenuManager() {
     }
   }
 
-  const filteredItems = items.filter((it) => {
-    if (selectedCategory !== 'ALL' && it.category !== selectedCategory) return false
-    if (onlyCustomized && !it.isCustomized) return false
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase()
-      return (
-        it.name.toLowerCase().includes(q) ||
-        it.category.toLowerCase().includes(q) ||
-        it.description.toLowerCase().includes(q)
-      )
-    }
-    return true
-  })
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return items.filter((it) => {
+      if (selectedCategory !== 'ALL' && it.category !== selectedCategory) return false
+      if (onlyCustomized && !it.isCustomized) return false
+      if (q) {
+        return (
+          it.name.toLowerCase().includes(q) ||
+          it.category.toLowerCase().includes(q) ||
+          it.description.toLowerCase().includes(q)
+        )
+      }
+      return true
+    })
+  }, [items, selectedCategory, onlyCustomized, searchQuery])
+
+  useEffect(() => {
+    setPage(1)
+  }, [selectedCategory, onlyCustomized, searchQuery])
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE))
+  const paginatedItems = useMemo(
+    () => filteredItems.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE),
+    [filteredItems, page]
+  )
 
   return (
     <div className="space-y-5">
@@ -361,8 +387,9 @@ export default function MenuManager() {
           Loading menu catalog...
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredItems.map((item) => (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {paginatedItems.map((item) => (
             <div
               key={item.id}
               className={`bg-white rounded-3xl p-4 border-2 transition shadow-xs flex gap-3.5 items-start ${
@@ -448,6 +475,33 @@ export default function MenuManager() {
               </div>
             </div>
           ))}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#FEBC01]/50 text-xs">
+              <span className="font-semibold text-gray-600">
+                Page {page} of {totalPages} ({filteredItems.length} items)
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="px-3 py-1.5 rounded-xl bg-[#FFF8E1] text-[#8A0305] font-bold border border-[#FEBC01] disabled:opacity-40 cursor-pointer"
+                >
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-3 py-1.5 rounded-xl bg-[#B80507] text-[#FEBC01] font-bold disabled:opacity-40 cursor-pointer"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless'
 import { randomUUID } from 'crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs'
 import path from 'path'
-import { OrderItemRecord, OrderRecord, OrderStatus, RevenueAnalytics } from '@/types'
+import { OrderItemRecord, OrderRecord, OrderStatus, PaymentMethod, RevenueAnalytics } from '@/types'
 import { ValidatedOrderPayload } from './validation'
 
 const LOCAL_DB_PATH = path.join(process.cwd(), 'data', 'orders.local.json')
@@ -83,7 +83,9 @@ function mapDbRow(row: Record<string, unknown>): OrderRecord {
     location: String(row.location),
     address: String(row.address),
     notes: String(row.notes || ''),
-    paymentMethod: 'cash',
+    paymentMethod: (['cash', 'easypaisa', 'jazzcash', 'card'].includes(String(row.payment_method))
+      ? String(row.payment_method)
+      : 'cash') as PaymentMethod,
     items: Array.isArray(parsedItems) ? parsedItems : [],
     subtotal: Number(row.subtotal),
     deliveryFee: Number(row.delivery_fee),
@@ -138,7 +140,7 @@ export async function createOrder(payload: ValidatedOrderPayload): Promise<Order
     location: payload.location,
     address: payload.address,
     notes: payload.notes,
-    paymentMethod: 'cash',
+    paymentMethod: payload.paymentMethod || 'cash',
     items: payload.items,
     subtotal: payload.subtotal,
     deliveryFee: payload.deliveryFee,

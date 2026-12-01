@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getAdminSession } from '@/lib/auth'
-import { computeRevenueAnalytics, getStorageMode, listOrders } from '@/lib/db'
+import { computeRevenueAnalytics, createOrder, getStorageMode, listOrders } from '@/lib/db'
+import { validateAndPriceOrder } from '@/lib/validation'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,6 +41,33 @@ export async function GET(request: Request) {
     })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to fetch orders.'
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
+}
+
+export async function POST(request: Request) {
+  const session = getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  let body: Record<string, unknown>
+  try {
+    body = (await request.json()) as Record<string, unknown>
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 })
+  }
+
+  const validated = await validateAndPriceOrder(body)
+  if (validated.ok === false) {
+    return NextResponse.json({ error: validated.error }, { status: 400 })
+  }
+
+  try {
+    const order = await createOrder(validated.data)
+    return NextResponse.json({ success: true, order }, { status: 201 })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unable to create counter order.'
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }
