@@ -31,4 +31,20 @@ next-env.d.ts
 # html reference files
 *.html
 
+# local dev orders database
+data/orders.local.json
+data/menu.local.json
+
+# raw duplicate asset folders (active images live in public/menu/)
+app/discounted deals/
+public/Beef Boti Roll/
+public/Beef Kabab RRoll/
+public/Chicken Malai Boti Roll/
+public/Chicken Reshmi Kabab Roll/
+public/chicken roll/
+public/faimly deals and platter/
+public/special crispy jumbo roll/
+public/Bar BQ/
+public-pathan.jpg
+
 .vercel

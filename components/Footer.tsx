@@ -7,46 +7,49 @@ export default function Footer() {
   const [isPopupOpen, setIsPopupOpen] = useState(false)
 
   return (
-    <footer className="bg-black text-gray-400 pt-16 pb-12 relative overflow-hidden border-t border-gray-800 font-sans">
+    <footer className="bg-[#1A0405] text-gray-300 pt-16 pb-12 relative overflow-hidden border-t-4 border-[#FEBC01] font-sans">
       {/* Upper Grid Section */}
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800/80">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#FEBC01]/20">
         {/* Col 1: Brand Info */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <strong className="text-white text-3xl font-serif italic tracking-wide">Zaffron</strong>
+            <div className="w-12 h-12 rounded-full bg-white border-2 border-[#FEBC01] p-1 flex items-center justify-center shrink-0 overflow-hidden shadow">
+              <img src="/logo-circle.png" alt="Hot N Tasty Roll" className="w-full h-full object-contain" />
+            </div>
+            <strong className="text-[#FEBC01] text-2xl font-serif italic tracking-wide">Hot N Tasty Roll</strong>
           </div>
-          <p className="text-xs leading-relaxed text-gray-400">
-            Authentic Desi cuisine crafted with rich spices, succulent grills, and honest Pakistani flavours. Serving Karachi with pride.
+          <p className="text-xs leading-relaxed text-gray-300">
+            Sizzling rolls, rich Desi Karahis, succulent grills, and honest Pakistani flavours. Serving Karachi with pride.
           </p>
         </div>
 
         {/* Col 2: Hours */}
         <div className="space-y-3">
-          <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Opening Hours</h4>
-          <div className="flex items-center gap-2.5 text-xs text-gray-300">
-            <Clock size={16} className="text-[#b89d75]" />
+          <h4 className="font-extrabold text-[#FEBC01] text-xs uppercase tracking-widest">Opening Hours</h4>
+          <div className="flex items-center gap-2.5 text-xs text-gray-200">
+            <Clock size={16} className="text-[#FEBC01]" />
             <span>Mon - Sun: 12:00 PM - 02:00 AM</span>
           </div>
         </div>
 
         {/* Col 3: Contact */}
         <div className="space-y-3">
-          <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Contact & Location</h4>
-          <div className="flex items-center gap-2.5 text-xs text-gray-300">
-            <Phone size={16} className="text-[#b89d75]" />
-            <a href="tel:+923390728426" className="hover:text-white transition">
-              +92 (339) 072-8426
+          <h4 className="font-extrabold text-[#FEBC01] text-xs uppercase tracking-widest">Contact &amp; Location</h4>
+          <div className="flex items-center gap-2.5 text-xs text-gray-200">
+            <Phone size={16} className="text-[#FEBC01]" />
+            <a href="tel:+923128456850" className="hover:text-[#FEBC01] transition">
+              0312-8456850
             </a>
           </div>
-          <div className="flex items-center gap-2.5 text-xs text-gray-300">
-            <MapPin size={16} className="text-[#b89d75]" />
-            <span>Akhtar Colony, DHA & Clifton, Karachi</span>
+          <div className="flex items-center gap-2.5 text-xs text-gray-200">
+            <MapPin size={16} className="text-[#FEBC01] shrink-0" />
+            <span>Shop #9, Malir 15, Muhabbat Nagar, Karachi (Only Branch)</span>
           </div>
         </div>
 
         {/* Col 4: Socials */}
         <div className="space-y-4">
-          <h4 className="font-extrabold text-white text-xs uppercase tracking-widest">Follow Us</h4>
+          <h4 className="font-extrabold text-[#FEBC01] text-xs uppercase tracking-widest">Follow Us</h4>
           <div className="flex gap-4 items-center">
             {/* Official Facebook Blue Circle SVG */}
             <a
@@ -79,38 +82,65 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Huge Modern Typographic ZAFFRON Watermark */}
+      {/* Huge Modern Typographic HOT N TASTY ROLL Watermark */}
       <div className="py-8 text-center select-none overflow-hidden">
-        <h2 className="font-serif italic text-6xl sm:text-8xl lg:text-[130px] font-normal uppercase tracking-widest text-[#b89d75]/15 leading-none transition-opacity hover:text-[#b89d75]/25">
-          ZAFFRON
+        <h2 className="font-serif italic text-4xl sm:text-6xl lg:text-8xl font-normal uppercase tracking-widest text-[#FEBC01]/20 leading-none transition-opacity hover:text-[#FEBC01]/35">
+          HOT N TASTY ROLL
         </h2>
       </div>
 
       {/* Footer Bottom Bar */}
-      <div className="max-w-7xl mx-auto px-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
-        <p>© 2026 Zaffron Restaurant. All rights reserved.</p>
+      <div className="max-w-7xl mx-auto px-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-300">
+        <p>© 2026 Hot N Tasty Roll. All rights reserved.</p>
 
-        {/* Clean Text Developer Credit Button */}
-        <button
-          onClick={() => setIsPopupOpen(true)}
-          className="group inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer py-1"
+        {/* Powered by Orvex360 */}
+        <a
+          href="https://orvex360.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-xs text-gray-300 hover:text-[#FEBC01] transition-colors group"
+          title="Visit Orvex360"
         >
-          <span>Designed & Developed by</span>
-          <span className="font-bold text-white group-hover:text-[#b89d75] transition-colors">Agha</span>
-        </button>
+          <span>Powered by</span>
+          <span className="bg-white px-3 py-1 rounded-full border border-[#FEBC01]/50 shadow-sm group-hover:scale-105 group-hover:border-[#FEBC01] transition-all inline-flex items-center">
+            <img
+              src="/orvex.png"
+              alt="Orvex360"
+              className="h-4 sm:h-5 w-auto object-contain"
+            />
+          </span>
+        </a>
+
+        {/* Clean Text Developer Credit & Admin Link */}
+        <div className="flex items-center gap-4">
+          <a
+            href="/admin"
+            className="text-xs text-gray-400 hover:text-[#FEBC01] transition-colors font-semibold"
+          >
+            Admin Portal
+          </a>
+          <span className="text-gray-600">•</span>
+          <button
+            onClick={() => setIsPopupOpen(true)}
+            className="group inline-flex items-center gap-1.5 text-xs text-gray-300 hover:text-white transition-colors cursor-pointer py-1"
+          >
+            <span>Designed &amp; Developed by</span>
+            <span className="font-bold text-white group-hover:text-[#FEBC01] transition-colors">Agha</span>
+          </button>
+        </div>
       </div>
 
       {/* Get In Touch Popup Modal with Flawless Official Brand SVGs */}
       {isPopupOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <div
-            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 border border-gray-100 font-sans max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-sm bg-white rounded-[28px] p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200 border border-[#FEBC01]/50 font-sans max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div>
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#b89d75] block">
+                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B80507] block">
                   CONTACT DEVELOPER
                 </span>
                 <h3 className="font-serif italic text-2xl font-bold text-gray-900 leading-tight">

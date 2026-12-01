@@ -1,0 +1,15 @@
+.next
+node_modules
+.env*.local
+data/orders.local.json
+data/menu.local.json
+app/discounted deals
+public/Beef Boti Roll
+public/Beef Kabab RRoll
+public/Chicken Malai Boti Roll
+public/Chicken Reshmi Kabab Roll
+public/chicken roll
+public/faimly deals and platter
+public/special crispy jumbo roll
+public/Bar BQ
+public-pathan.jpg

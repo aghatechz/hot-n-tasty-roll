@@ -13,8 +13,16 @@ export default {
         sans: ['"Figtree"', 'system-ui', 'sans-serif']
       },
       colors: {
-        gold: '#b89d75',
-        ink: '#191714'
+        brand: {
+          red: '#B80507',
+          redDark: '#960405',
+          yellow: '#FEBC01',
+          yellowSoft: '#FFF8E1',
+          cream: '#FFF6CC'
+        },
+        gold: '#FEBC01',
+        crimson: '#B80507',
+        ink: '#1A0606'
       }
     }
   },
